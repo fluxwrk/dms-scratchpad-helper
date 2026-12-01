@@ -3,6 +3,7 @@ import Quickshell
 import Quickshell.Widgets
 import qs.Common
 import qs.Widgets
+import qs.DCommon.Widgets
 
 Item {
     id: root
@@ -43,7 +44,7 @@ Item {
         visible: status === Image.Ready
     }
 
-    DankIcon {
+    DIcon {
         anchors.centerIn: parent
         name: "apps"
         size: Math.min(root.width, root.height)

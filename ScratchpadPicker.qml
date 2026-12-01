@@ -1,6 +1,7 @@
 import QtQuick
 import qs.Common
 import qs.Widgets
+import qs.DCommon.Widgets
 
 Item {
     id: root
@@ -46,7 +47,7 @@ Item {
             spacing: Theme.spacingS
             width: Math.min(parent.width - Theme.spacingXL * 2, 300)
 
-            DankIcon {
+            DIcon {
                 anchors.horizontalCenter: parent.horizontalCenter
                 name: root.stateIcon
                 size: Theme.iconSizeLarge
@@ -74,7 +75,7 @@ Item {
         }
     }
 
-    DankFlickable {
+    DFlickable {
         id: flickable
         anchors.fill: parent
         visible: root.clients.length > 0
