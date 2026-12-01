@@ -2,6 +2,7 @@ import QtQuick
 import qs.Common
 import qs.Services
 import qs.Widgets
+import qs.DCommon.Widgets
 import "NamedScratchpadDefinitions.js" as Definitions
 
 Item {
@@ -146,7 +147,7 @@ Item {
             width: parent.width
             spacing: Theme.spacingS
 
-            DankActionButton {
+            DActionButton {
                 iconName: "arrow_back"
                 buttonSize: Theme.iconSize + Theme.spacingM
                 tooltipText: "Back"
@@ -169,7 +170,7 @@ Item {
                     font.pixelSize: Theme.fontSizeSmall
                 }
             }
-            DankButton {
+            DButton {
                 id: addButton
                 text: "Add"
                 iconName: "add"
@@ -205,7 +206,7 @@ Item {
                 spacing: Theme.spacingM
                 visible: root.definitions.length === 0 && root.errorText.length === 0
                 StyledText { text: "No named scratchpads yet."; color: Theme.surfaceVariantText }
-                DankButton { anchors.horizontalCenter: parent.horizontalCenter; text: "Add named scratchpad"; onClicked: root.openAdd() }
+                DButton { anchors.horizontalCenter: parent.horizontalCenter; text: "Add named scratchpad"; onClicked: root.openAdd() }
             }
 
             ListView {
@@ -234,14 +235,14 @@ Item {
                             StyledText { width: parent.width; text: definition.displayName; color: Theme.surfaceText; font.weight: Font.Medium; elide: Text.ElideRight }
                             StyledText { width: parent.width; text: root.identitySummary(definition); color: Theme.surfaceVariantText; font.pixelSize: Theme.fontSizeSmall; elide: Text.ElideRight }
                         }
-                        DankToggle {
+                        DToggle {
                             id: enabledSwitch
                             anchors.verticalCenter: parent.verticalCenter
                             checked: definition.enabled
                             onToggled: isChecked => root.persist(Definitions.setDefinitionEnabled(root.currentStore(), definition.id, isChecked))
                         }
-                        DankActionButton { id: editButton; iconName: "edit"; buttonSize: Theme.iconSize + Theme.spacingM; tooltipText: "Edit"; tooltipSide: "top"; onClicked: root.openEdit(definition) }
-                        DankActionButton {
+                        DActionButton { id: editButton; iconName: "edit"; buttonSize: Theme.iconSize + Theme.spacingM; tooltipText: "Edit"; tooltipSide: "top"; onClicked: root.openEdit(definition) }
+                        DActionButton {
                             id: deleteButton
                             iconName: "delete"
                             iconColor: Theme.error
@@ -274,7 +275,7 @@ Item {
                     spacing: Theme.spacingXS
                     StyledText { text: parent.label; color: Theme.surfaceText; font.weight: Font.Medium }
                     StyledText { width: parent.width; text: parent.help; visible: text.length > 0; color: Theme.surfaceVariantText; font.pixelSize: Theme.fontSizeSmall; wrapMode: Text.WordWrap }
-                    DankTextField { id: input; width: parent.width }
+                    DTextField { id: input; width: parent.width }
                 }
                 Field { id: nameField; label: "Display name"; help: "Name shown in Scratchpad Helper." }
                 Field { id: appField; label: "Application ID"; help: "Exact app ID used by the window." }
@@ -290,7 +291,7 @@ Item {
                         text: "Enabled"
                         color: Theme.surfaceText
                     }
-                    DankToggle {
+                    DToggle {
                         id: enabledToggle
                         anchors.right: parent.right
                         anchors.verticalCenter: parent.verticalCenter
@@ -301,8 +302,8 @@ Item {
                     width: parent.width
                     spacing: Theme.spacingS
                     layoutDirection: Qt.RightToLeft
-                    DankButton { text: "Save"; backgroundColor: Theme.primary; textColor: Theme.primaryText; onClicked: root.saveEditor() }
-                    DankButton { text: "Cancel"; onClicked: root.returnToList() }
+                    DButton { text: "Save"; backgroundColor: Theme.primary; textColor: Theme.primaryText; onClicked: root.saveEditor() }
+                    DButton { text: "Cancel"; onClicked: root.returnToList() }
                 }
             }
         }
@@ -324,8 +325,8 @@ Item {
                     width: parent.width
                     spacing: Theme.spacingS
                     layoutDirection: Qt.RightToLeft
-                    DankButton { text: "Delete"; backgroundColor: Theme.error; textColor: Theme.primaryText; onClicked: { if (root.persist(Definitions.deleteDefinition(root.currentStore(), root.deleteId))) root.returnToList(); } }
-                    DankButton { text: "Cancel"; onClicked: root.returnToList() }
+                    DButton { text: "Delete"; backgroundColor: Theme.error; textColor: Theme.primaryText; onClicked: { if (root.persist(Definitions.deleteDefinition(root.currentStore(), root.deleteId))) root.returnToList(); } }
+                    DButton { text: "Cancel"; onClicked: root.returnToList() }
                 }
             }
         }

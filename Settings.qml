@@ -3,6 +3,7 @@ import qs.Common
 import qs.Services
 import qs.Widgets
 import qs.Modules.Plugins
+import qs.DCommon.Widgets
 
 PluginSettings {
     id: root
@@ -161,7 +162,7 @@ PluginSettings {
             font.weight: Font.Medium
         }
 
-        DankActionButton {
+        DActionButton {
             anchors.right: parent.right
             anchors.bottom: parent.bottom
             anchors.bottomMargin: -Theme.spacingXS
@@ -247,7 +248,7 @@ PluginSettings {
                     anchors.margins: Theme.spacingS
                     spacing: Theme.spacingS
 
-                    DankIcon {
+                    DIcon {
                         anchors.top: parent.top
                         name: root.namedStatusIcon
                         size: Theme.iconSize
@@ -324,21 +325,21 @@ PluginSettings {
                 spacing: Theme.spacingS
                 visible: namedConfig.managerEnabled
 
-                DankButton {
+                DButton {
                     text: "Manage"
                     iconName: "settings"
                     enabled: !namedConfig.busy
                     onClicked: root.showNamedManager = true
                 }
 
-                DankButton {
+                DButton {
                     text: "Copy"
                     visible: !namedConfig.includeConfigured
                     enabled: !namedConfig.busy
                     onClicked: namedConfig.copyIncludeLine()
                 }
 
-                DankButton {
+                DButton {
                     text: namedConfig.busy ? "Working…" : "Generate config"
                     enabled: !namedConfig.busy && namedConfig.ownership !== "conflict"
                     backgroundColor: Theme.primary
@@ -346,14 +347,14 @@ PluginSettings {
                     onClicked: namedConfig.generate()
                 }
 
-                DankButton {
+                DButton {
                     text: "Reload Mango"
                     visible: namedConfig.reloadNeeded
                     enabled: !namedConfig.busy && namedConfig.generatedValid && namedConfig.includeConfigured
                     onClicked: namedConfig.reloadMango()
                 }
 
-                DankButton {
+                DButton {
                     text: root.showNamedDiagnostics ? "Hide details" : "Details"
                     visible: root.namedHasDiagnostics
                     enabled: !namedConfig.busy

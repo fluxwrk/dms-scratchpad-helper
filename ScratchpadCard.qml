@@ -1,6 +1,7 @@
 import QtQuick
 import qs.Common
 import qs.Widgets
+import qs.DCommon.Widgets
 
 StyledRect {
     id: root
@@ -19,7 +20,7 @@ StyledRect {
     border.width: selected ? 2 : (client.type === "named" ? Theme.layerOutlineWidth : 0)
     border.color: selected ? Theme.primary : Theme.outlineMedium
 
-    DankRipple {
+    DRipple {
         id: rippleLayer
         rippleColor: Theme.surfaceText
         cornerRadius: root.radius
@@ -63,7 +64,7 @@ StyledRect {
                 visible: previewImage.status !== Image.Ready && root.showApplicationIcon
             }
 
-            DankIcon {
+            DIcon {
                 anchors.centerIn: parent
                 name: "select_window"
                 size: Theme.iconSizeLarge
